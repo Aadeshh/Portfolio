@@ -1,6 +1,8 @@
 import { experience, links, projects } from './content.mjs';
 
 const resume = 'resume/Aadesh_Thoppae.pdf';
+const emailLink = `<a href="mailto:${links.email}">${links.email}</a>`;
+const profileLinks = `<nav aria-label="Profiles"><a href="${links.github}">GitHub</a><a href="${links.linkedin}">LinkedIn</a></nav>`;
 
 function page({ title, description, root, main, className = '' }) {
   const home = `${root}index.html`;
@@ -19,16 +21,17 @@ function page({ title, description, root, main, className = '' }) {
   <header class="shell masthead">
     <a class="monogram" href="${home}" aria-label="Aadesh Thoppae, home">AT<span aria-hidden="true">.</span></a>
     <nav aria-label="Main navigation">
-      <a href="${root ? home : ''}#work">Work</a>
       <a href="${root ? home : ''}#about">About</a>
+      <a href="${root ? home : ''}#experience">Experience</a>
+      <a href="${root ? home : ''}#contact">Contact</a>
       <a href="${root}${resume}">Résumé</a>
     </nav>
   </header>
   ${main}
-  <footer class="shell footer">
-    <div><p>Get in touch</p><a href="${links.email}">athoppae@gmail.com</a></div>
-    <nav aria-label="Other profiles"><a href="${links.github}">GitHub</a><a href="${links.linkedin}">LinkedIn</a></nav>
-  </footer>
+  ${root ? `<footer class="shell footer">
+    <div><p>Get in touch</p>${emailLink}</div>
+    ${profileLinks}
+  </footer>` : ''}
 </body>
 </html>`;
 }
@@ -44,21 +47,22 @@ function diagram({ caption, source, options, sequence }, id) {
   </figure>`;
 }
 
-function projectRow(project) {
-  return `<article class="project-row">
-    <div class="project-meta"><span>${project.name}</span><p>${project.area}</p></div>
-    <div>
-      <h3><a href="work/${project.id}/index.html">${project.title}</a></h3>
-      <p>${project.summary}</p>
+function experienceEntry({ company, role, dates, highlights, stack }) {
+  return `<li class="timeline-entry">
+    <p class="timeline-dates">${dates}</p>
+    <div class="timeline-body">
+      <h3>${company}</h3>
+      <p class="timeline-role">${role}</p>
+      <ul class="timeline-highlights">${highlights.map(highlight => `<li>${highlight}</li>`).join('')}</ul>
+      <p class="timeline-stack"><strong>Tools</strong> ${stack.join(' · ')}</p>
     </div>
-  </article>`;
+  </li>`;
 }
 
 export function homePage() {
-  const [featured, ...otherProjects] = projects;
   return page({
     title: 'Aadesh Thoppae · Applied AI and software engineering',
-    description: 'Aadesh Thoppae builds applied AI and software in the Bay Area. Read selected work from GeoThread, Sentinels, DESI Spectra, and EduForge.',
+    description: 'Aadesh Thoppae builds applied AI and software in the Bay Area. Explore his experience and get in touch.',
     root: '',
     className: 'homepage',
     main: `<main id="main">
@@ -73,21 +77,6 @@ export function homePage() {
             sizes="(max-width: 680px) calc(100vw - 40px), (max-width: 950px) 42vw, 460px"
             width="880" height="920" alt="Aadesh smiling outdoors at his UC Davis graduation" fetchpriority="high">
         </figure>
-      </section>
-
-      <section class="work" id="work" aria-labelledby="work-title">
-        <div class="shell">
-          <h2 class="section-title" id="work-title">Selected work</h2>
-          <article class="featured">
-            <div class="featured-copy">
-              <p class="project-name">${featured.name}</p>
-              <h3><a href="work/${featured.id}/index.html">${featured.title}</a></h3>
-              <p>${featured.summary}</p>
-            </div>
-            ${diagram(featured.diagram, 'home-geo')}
-          </article>
-          <div class="project-list">${otherProjects.map(projectRow).join('')}</div>
-        </div>
       </section>
 
       <section class="shell about" id="about" aria-labelledby="about-title">
@@ -107,13 +96,33 @@ export function homePage() {
         </div>
       </section>
 
-      <section class="shell experience" aria-labelledby="experience-title">
+      <section class="shell experience" id="experience" aria-labelledby="experience-title">
         <h2 class="section-title" id="experience-title">Experience</h2>
-        <ol>${experience.map(([company, role, summary]) => `<li>
-          <div><h3>${company}</h3><p class="role">${role}</p></div><p>${summary}</p>
-        </li>`).join('')}</ol>
-        <a class="text-link" href="${resume}">View résumé (PDF)</a>
+        <ol class="timeline" role="list">${experience.map(experienceEntry).join('')}</ol>
+        <a class="text-link" href="${resume}" download>Download résumé (PDF)</a>
       </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="shell contact-inner">
+          <div>
+            <h2 class="section-title" id="contact-title">Contact me</h2>
+            ${emailLink}
+            ${profileLinks}
+          </div>
+          <form class="contact-form" method="post" aria-labelledby="contact-title">
+            <label for="contact-name">Your name</label>
+            <input id="contact-name" name="name" autocomplete="name" required>
+            <label for="contact-email">Email address</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" required></textarea>
+            <button type="submit" disabled>Send message</button>
+            <p class="contact-status" role="status"></p>
+            <noscript>Please use the email link to get in touch.</noscript>
+          </form>
+        </div>
+      </section>
+      <script src="assets/contact.js" defer></script>
     </main>`,
   });
 }
@@ -127,7 +136,7 @@ export function casePage(project, index) {
     className: 'case-page',
     main: `<main class="shell case-layout" id="main">
       <aside class="case-rail">
-        <a class="text-link" href="../../index.html#work">All work</a>
+        <a class="text-link" href="../../index.html">Back to portfolio</a>
         <nav aria-label="Case studies">${projects.map(item => `<a href="../${item.id}/index.html"${item.id === project.id ? ' aria-current="page"' : ''}>${item.name}</a>`).join('')}</nav>
       </aside>
       <article class="case-content">

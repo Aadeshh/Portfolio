@@ -6,7 +6,7 @@ import { casePage, homePage } from '../src/pages.mjs';
 const output = new URL('../dist/', import.meta.url);
 const sourceAssets = new URL('../src/assets/', import.meta.url);
 const outputAssets = new URL('assets/', output);
-const assets = ['site.css', 'portrait.webp', 'portrait-small.webp'];
+const assets = ['site.css', 'portrait.webp', 'portrait-small.webp', 'contact.js'];
 const resume = 'resume/Aadesh_Thoppae.pdf';
 
 await rm(output, { recursive: true, force: true });

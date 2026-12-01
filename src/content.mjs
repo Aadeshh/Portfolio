@@ -1,5 +1,5 @@
 export const links = {
-  email: 'mailto:athoppae@gmail.com',
+  email: 'athoppae@gmail.com',
   github: 'https://github.com/Aadeshh',
   linkedin: 'https://linkedin.com/in/aadesh-thoppae-5b10311b4/',
 };
@@ -8,33 +8,29 @@ export const projects = [
   {
     id: 'geothread',
     name: 'GeoThread',
-    area: 'Property inspection',
     role: 'Founding AI Engineer',
-    title: 'What would it cost to review every inspection report with AI?',
-    summary: 'I compared three document-processing approaches to scope AI-assisted review for an early-stage inspection platform.',
-    evidence: '~30×',
-    evidenceLabel: 'difference in modeled processing cost across options',
+    title: 'How do you make inspection reports easier to write without changing the facts?',
+    summary: 'I shipped two tools for property inspectors: voice-to-form entry and AI-assisted text revision that flags changes to measurements or units.',
     diagram: {
-      caption: 'Three approaches compared in the cost model',
-      source: 'Inspection report',
-      options: ['AWS Textract', 'Google Document AI', 'Claude Vision'],
+      caption: 'Two shipped features in the inspection report workflow',
+      source: 'Inspection report form',
+      options: ['Dictate notes to fill fields', 'Revise text and check measurements'],
     },
     sections: [
-      ['The workflow', 'Inspection reports bring together text, photos, and sensor readings. I worked on parsing PDFs and flagging possible discrepancies before a reviewer reads the report. The reviewer would decide which flags warranted a closer look.'],
-      ['The decision', 'I built a cost model across Textract, Document AI, and Claude Vision. The estimates revealed a roughly 30× cost lever across the options, giving the team a way to scope the MVP and weigh where vision was worth paying for.'],
-      ['What I explored next', 'I prototyped checks that cross-reference photos, readings, and report text. I also explored a Postgres migration with Drizzle. The deeper AI work was deferred while the team focused on the customer MVP.'],
+      ['Voice-to-form entry', 'I shipped voice-to-text in the React Native app. On-device speech recognition transcribes notes, then an LLM routes the transcript to report fields. High-confidence suggestions auto-fill the form. The rest go into a one-tap review flow.'],
+      ['Text revision with a factual check', 'I shipped report-field revision using Gemini structured output and the Vercel AI SDK. The feature compares measurements and units in the revised text with the original and flags any drift.'],
+      ['Design work for report review', 'I designed a PDF parsing and pre-review flagging pipeline, including checks across photos, sensor readings, and text. I modeled processing costs across AWS Textract, Google Document AI, and Claude Vision and found a roughly 30× difference across options.'],
     ],
-    stack: ['Document AI', 'Multimodal evaluation', 'Cost modeling', 'Postgres', 'Drizzle'],
+    stack: ['React Native', 'On-device speech recognition', 'Gemini structured output', 'Vercel AI SDK', 'Document AI'],
   },
   {
     id: 'sentinels',
     name: 'Sentinels',
-    area: 'Agents and cloud infrastructure',
     role: 'Independent project',
     title: 'Can a second agent catch what the first one gets wrong?',
     summary: 'I built a scheduled financial analysis system with an analyst–critic loop and measured what the extra review bought me.',
     evidence: '~15%',
-    evidenceLabel: 'fewer hallucinations in project evaluation',
+    evidenceLabel: 'fewer hallucinated sentiment signals vs. a single agent on a 200-query evaluation',
     diagram: {
       caption: 'The scheduled analysis flow',
       source: 'EventBridge',
@@ -44,7 +40,7 @@ export const projects = [
     sections: [
       ['The problem', 'A daily market brief is only useful if readers can trust the claims in it. I wanted to see whether giving a second agent a specific review job would cut unsupported claims.'],
       ['The design', 'I built a cyclic LangGraph workflow where the analyst drafts the brief and the critic checks it before the analyst revises. I ran the system on AWS Lambda and used EventBridge to trigger the workflow on a schedule.'],
-      ['What I measured', 'The analyst–critic loop produced about 15% fewer hallucinations in my evaluation. Moving to an EventBridge push schedule cut costs by about 40% in the project.'],
+      ['What I measured', 'The analyst–critic loop produced about 15% fewer hallucinated sentiment signals than the single-agent baseline on a 200-query evaluation set. Replacing polling with scheduled EventBridge triggers and sending simpler tasks to a smaller model tier cut steady-state inference cost by about 40%, to under $0.04 per query.'],
     ],
     stack: ['Python', 'LangGraph', 'AWS Lambda', 'EventBridge', 'LLM evaluation'],
     code: 'https://github.com/Aadeshh/FinancialAgent',
@@ -52,7 +48,6 @@ export const projects = [
   {
     id: 'desi',
     name: 'DESI Spectra',
-    area: 'Machine learning research',
     role: 'Research project',
     title: 'What did the model actually learn about galaxy spectra?',
     summary: 'I pretrained a transformer on astronomical spectra, then tested whether what it learned transferred to redshift prediction.',
@@ -70,14 +65,16 @@ export const projects = [
       ['What I learned', 'Redshift prediction was weak despite the reconstruction gains. The gap is the result I’d build on. For a follow-up, I’d compare against a stronger baseline and test objectives that put more weight on spectral features relevant to redshift.'],
     ],
     stack: ['Python', 'PyTorch', 'Transformers', 'Self-supervised learning'],
+    code: 'https://github.com/aadeshh/desi-spectra-foundation-model',
   },
   {
     id: 'eduforge',
     name: 'EduForge',
-    area: 'AI and full-stack engineering',
     role: 'USF team project',
     title: 'How do you make an AI study tool feel quick enough to practice with?',
     summary: 'I worked on model routing, reusable PDF context, and code execution for an AI-powered learning companion.',
+    evidence: '~60%',
+    evidenceLabel: 'lower p95 latency with answer quality preserved on a domain-specific evaluation set',
     diagram: {
       caption: 'Two model routes in the learning companion',
       source: 'Study task',
@@ -85,7 +82,7 @@ export const projects = [
     },
     sections: [
       ['The workflow', 'Students could bring lecture notes, generate study material, and practice coding questions. Those interactions placed different demands on response time, reasoning, and feedback.'],
-      ['The design', 'I routed latency-sensitive requests to Gemini Flash and more complex requests to Gemini Pro. A session-scoped retrieval cache reused processed PDF context when students returned to the same material.'],
+      ['The design', 'I routed latency-sensitive requests to Gemini Flash and more complex requests to Gemini Pro. That reduced p95 latency by about 60% while preserving answer quality on a domain-specific evaluation set. A session-scoped retrieval cache reused processed PDF context on repeated queries.'],
       ['Running student code', 'I worked on a Java code execution engine so the app could run submissions and return feedback as part of a practice session.'],
     ],
     stack: ['Java', 'Spring Boot', 'Next.js', 'LangChain4j', 'Gemini', 'RAG'],
@@ -94,10 +91,67 @@ export const projects = [
 ];
 
 export const experience = [
-  ['GeoThread', 'Founding AI Engineer', 'Designed document parsing and pre-review issue flagging for property inspections.'],
-  ['University of San Francisco', 'Student Research Assistant', 'Maintained an XRPL validator and helped organize a Blockchain for Social Good hackathon.'],
-  ['Soundromeda', 'Lead Software Developer', 'Led development of Odyssey, a music discovery and gaming platform. Built authentication, wallet integration, and checkout.'],
-  ['UC Davis', 'Cybersecurity Lab Assistant', 'Worked on the GEMSOS security kernel and helped lay the groundwork for a secure voting project.'],
-  ['IOURING', 'Software Engineering Intern', 'Built a Go client–server application and a MySQL-backed REST API.'],
-  ['UC Davis EcoCAR', 'Connected and Autonomous Vehicles Team', 'Worked on camera and radar sensor fusion for an electric vehicle competition.'],
+  {
+    company: 'GeoThread',
+    role: 'Founding AI Engineer',
+    dates: 'May 2026 – Present',
+    highlights: [
+      'Shipped voice-to-form entry in the React Native app. On-device speech recognition transcribes dictated inspection notes, then an LLM routes the text to report fields. High-confidence suggestions auto-fill the form, with a one-tap review flow for the rest.',
+      'Shipped AI-assisted revision for inspection report fields using Gemini structured output and the Vercel AI SDK. The feature checks the revision against the original and flags changes to measurements or units.',
+      'Designed a PDF parsing and pre-review flagging pipeline with consistency checks across photos, sensor readings, and report text. Modeled processing costs across AWS Textract, Google Document AI, and Claude Vision and found a roughly 30× difference across options.',
+    ],
+    stack: ['React Native', 'Gemini', 'Vercel AI SDK', 'Document AI'],
+  },
+  {
+    company: 'University of San Francisco',
+    role: 'Student Research Assistant, Center for Law, Tech, and Social Good',
+    dates: 'Jan 2026 – Present',
+    highlights: [
+      'Deployed and maintained an XRP Ledger validator as part of a grant-funded initiative exploring how decentralized infrastructure can serve public interests.',
+      'Organized a campus-wide Blockchain for Social Good hackathon. Led technical programming, speaker outreach, and promotion.',
+      'Created hands-on challenges and workshops that gave students experience working with live XRP Ledger infrastructure.',
+    ],
+    stack: ['XRP Ledger', 'Node.js', 'TypeScript'],
+  },
+  {
+    company: 'Soundromeda',
+    role: 'Lead Software Developer',
+    dates: 'Aug 2024 – Aug 2025',
+    highlights: [
+      'Architected the REST APIs and backend services for Odyssey, a music discovery and gaming platform. The backend supported concurrent music streaming with sub-second response times and 99.9% uptime.',
+      'Built authentication and checkout flows. Integrated Coinbase wallet support and Stripe checkout to connect Web3 wallets with traditional payments.',
+      'Worked with leadership to define product requirements and turn roadmap priorities into engineering plans across the team.',
+    ],
+    stack: ['TypeScript', 'Next.js', 'REST APIs', 'Stripe', 'Coinbase OnchainKit'],
+  },
+  {
+    company: 'UC Davis',
+    role: 'Cybersecurity Lab Assistant',
+    dates: 'Aug 2023 – Jun 2024',
+    highlights: [
+      'Initiated and led a multiyear research project to design a secure electronic voting system.',
+      'Worked with professors and researchers on the GEMSOS security kernel and translated security protocol research into a working voting prototype.',
+    ],
+    stack: ['GEMSOS', 'C++', 'Security protocols'],
+  },
+  {
+    company: 'IOURING',
+    role: 'Software Engineering Intern',
+    dates: 'Aug 2023 – Oct 2023',
+    highlights: [
+      'Built a Go client–server application with client pooling to reuse connections and MySQL for persistent storage.',
+      'Designed a REST API for creating, organizing, and managing tasks.',
+    ],
+    stack: ['Go', 'MySQL', 'REST APIs', 'Client pooling'],
+  },
+  {
+    company: 'UC Davis EcoCAR',
+    role: 'Developer, Connected and Autonomous Vehicles Team',
+    dates: 'Jun 2023 – Jun 2024',
+    highlights: [
+      'Benchmarked the electric vehicle’s camera and radar sensor fusion, then optimized the system to improve reliability by 20% on competition test routes.',
+      'Coordinated with hardware, software, and safety teams to align autonomous vehicle features with competition requirements and safety rules.',
+    ],
+    stack: ['Python', 'C++', 'MATLAB', 'RTMaps', 'Sensor fusion'],
+  },
 ];
