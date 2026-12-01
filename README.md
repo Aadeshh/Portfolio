@@ -1,8 +1,11 @@
-# React + Vite
+# Aadesh Thoppae’s portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Run `npm run dev` for a local preview. Restart the command after editing a file.
+Run `npm run build` to generate the static site in `dist/`. A recent Node.js
+release is sufficient. Building and previewing require no dependency install.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Project and experience copy live in `src/content.mjs`. The homepage and case
+study templates are in `src/pages.mjs`. To deploy from the portfolio Git
+repository using its GitHub Pages branch, run `npm run deploy`. The deployment
+command downloads `gh-pages` on demand. The generated site uses relative links
+and works under `/Portfolio/` or at a domain root.
