@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I shipped two tools for property inspectors: voice-to-form entry and AI-assisted text revision that flags changes to measurements or units.">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>GeoThread · Aadesh Thoppae</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="monogram" href="../../index.html" aria-label="Aadesh Thoppae, home">AT<span aria-hidden="true">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#experience">Experience</a>
+      <a href="../../index.html#contact">Contact</a>
+      <a href="../../resume/Aadesh_Thoppae.pdf">Résumé</a>
+    </nav>
+  </header>
+  <main class="shell case-layout" id="main">
+      <aside class="case-rail">
+        <a class="text-link" href="../../index.html">Back to portfolio</a>
+        <nav aria-label="Case studies"><a href="../geothread/index.html" aria-current="page">GeoThread</a><a href="../sentinels/index.html">Sentinels</a><a href="../desi/index.html">DESI Spectra</a><a href="../eduforge/index.html">EduForge</a></nav>
+      </aside>
+      <article class="case-content">
+        <header class="case-intro">
+          <p class="project-name">GeoThread</p>
+          <h1>How do you make inspection reports easier to write without changing the facts?</h1>
+          <p class="case-summary">I shipped two tools for property inspectors: voice-to-form entry and AI-assisted text revision that flags changes to measurements or units.</p>
+          <p class="case-role">Founding AI Engineer</p>
+        </header>
+        <figure class="diagram" aria-labelledby="geothread-caption">
+    <div class="diagram-grid">
+      <div class="diagram-source"><span class="document-icon" aria-hidden="true"></span>Inspection report form</div>
+      <ol class="diagram-options"><li>Dictate notes to fill fields</li><li>Revise text and check measurements</li></ol>
+    </div>
+    <figcaption id="geothread-caption">Two shipped features in the inspection report workflow</figcaption>
+  </figure>
+        
+        <div class="case-sections"><section><h2>Voice-to-form entry</h2><p>I shipped voice-to-text in the React Native app. On-device speech recognition transcribes notes, then an LLM routes the transcript to report fields. High-confidence suggestions auto-fill the form. The rest go into a one-tap review flow.</p></section><section><h2>Text revision with a factual check</h2><p>I shipped report-field revision using Gemini structured output and the Vercel AI SDK. The feature compares measurements and units in the revised text with the original and flags any drift.</p></section><section><h2>Design work for report review</h2><p>I designed a PDF parsing and pre-review flagging pipeline, including checks across photos, sensor readings, and text. I modeled processing costs across AWS Textract, Google Document AI, and Claude Vision and found a roughly 30× difference across options.</p></section></div>
+        <ul class="stack" aria-label="Tools and methods"><li>React Native</li><li>On-device speech recognition</li><li>Gemini structured output</li><li>Vercel AI SDK</li><li>Document AI</li></ul>
+        
+        <a class="next-project" href="../sentinels/index.html"><span>Next project</span><strong>Sentinels</strong></a>
+      </article>
+    </main>
+  <footer class="shell footer">
+    <div><p>Get in touch</p><a href="mailto:athoppae@gmail.com">athoppae@gmail.com</a></div>
+    <nav aria-label="Profiles"><a href="https://github.com/Aadeshh">GitHub</a><a href="https://linkedin.com/in/aadesh-thoppae-5b10311b4/">LinkedIn</a></nav>
+  </footer>
+</body>
+</html>

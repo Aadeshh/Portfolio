@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I pretrained a transformer on astronomical spectra, then tested whether what it learned transferred to redshift prediction.">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>DESI Spectra · Aadesh Thoppae</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="monogram" href="../../index.html" aria-label="Aadesh Thoppae, home">AT<span aria-hidden="true">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#experience">Experience</a>
+      <a href="../../index.html#contact">Contact</a>
+      <a href="../../resume/Aadesh_Thoppae.pdf">Résumé</a>
+    </nav>
+  </header>
+  <main class="shell case-layout" id="main">
+      <aside class="case-rail">
+        <a class="text-link" href="../../index.html">Back to portfolio</a>
+        <nav aria-label="Case studies"><a href="../geothread/index.html">GeoThread</a><a href="../sentinels/index.html">Sentinels</a><a href="../desi/index.html" aria-current="page">DESI Spectra</a><a href="../eduforge/index.html">EduForge</a></nav>
+      </aside>
+      <article class="case-content">
+        <header class="case-intro">
+          <p class="project-name">DESI Spectra</p>
+          <h1>What did the model actually learn about galaxy spectra?</h1>
+          <p class="case-summary">I pretrained a transformer on astronomical spectra, then tested whether what it learned transferred to redshift prediction.</p>
+          <p class="case-role">Research project</p>
+        </header>
+        <figure class="diagram" aria-labelledby="desi-caption">
+    <div class="diagram-grid sequence">
+      <div class="diagram-source"><span class="document-icon" aria-hidden="true"></span>DESI spectra</div>
+      <ol class="diagram-options"><li>Mask parts of the spectrum</li><li>Reconstruct the missing signal</li><li>Test redshift prediction</li></ol>
+    </div>
+    <figcaption id="desi-caption">Pretraining and the downstream test</figcaption>
+  </figure>
+        <div class="finding"><strong>~100×</strong><p>better masked-spectrum reconstruction than a random baseline</p></div>
+        <div class="case-sections"><section><h2>The experiment</h2><p>I built a 21-million-parameter transformer from scratch in PyTorch. I pretrained it with a two-phase masked-modeling curriculum that asked it to reconstruct parts of galaxy spectra.</p></section><section><h2>What worked</h2><p>On masked-spectrum reconstruction, the model performed roughly 100× better than a random baseline. I then adapted the representation for redshift estimation to see whether the pretraining transferred.</p></section><section><h2>What I learned</h2><p>Redshift prediction was weak despite the reconstruction gains. The gap is the result I’d build on. For a follow-up, I’d compare against a stronger baseline and test objectives that put more weight on spectral features relevant to redshift.</p></section></div>
+        <ul class="stack" aria-label="Tools and methods"><li>Python</li><li>PyTorch</li><li>Transformers</li><li>Self-supervised learning</li></ul>
+        <p><a class="text-link" href="https://github.com/aadeshh/desi-spectra-foundation-model">View source on GitHub</a></p>
+        <a class="next-project" href="../eduforge/index.html"><span>Next project</span><strong>EduForge</strong></a>
+      </article>
+    </main>
+  <footer class="shell footer">
+    <div><p>Get in touch</p><a href="mailto:athoppae@gmail.com">athoppae@gmail.com</a></div>
+    <nav aria-label="Profiles"><a href="https://github.com/Aadeshh">GitHub</a><a href="https://linkedin.com/in/aadesh-thoppae-5b10311b4/">LinkedIn</a></nav>
+  </footer>
+</body>
+</html>

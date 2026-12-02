@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I worked on model routing, reusable PDF context, and code execution for an AI-powered learning companion.">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>EduForge · Aadesh Thoppae</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body class="case-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="monogram" href="../../index.html" aria-label="Aadesh Thoppae, home">AT<span aria-hidden="true">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="../../index.html#about">About</a>
+      <a href="../../index.html#experience">Experience</a>
+      <a href="../../index.html#contact">Contact</a>
+      <a href="../../resume/Aadesh_Thoppae.pdf">Résumé</a>
+    </nav>
+  </header>
+  <main class="shell case-layout" id="main">
+      <aside class="case-rail">
+        <a class="text-link" href="../../index.html">Back to portfolio</a>
+        <nav aria-label="Case studies"><a href="../geothread/index.html">GeoThread</a><a href="../sentinels/index.html">Sentinels</a><a href="../desi/index.html">DESI Spectra</a><a href="../eduforge/index.html" aria-current="page">EduForge</a></nav>
+      </aside>
+      <article class="case-content">
+        <header class="case-intro">
+          <p class="project-name">EduForge</p>
+          <h1>How do you make an AI study tool feel quick enough to practice with?</h1>
+          <p class="case-summary">I worked on model routing, reusable PDF context, and code execution for an AI-powered learning companion.</p>
+          <p class="case-role">USF team project</p>
+        </header>
+        <figure class="diagram" aria-labelledby="eduforge-caption">
+    <div class="diagram-grid">
+      <div class="diagram-source"><span class="document-icon" aria-hidden="true"></span>Study task</div>
+      <ol class="diagram-options"><li>Gemini Flash for fast tasks</li><li>Gemini Pro for complex tasks</li></ol>
+    </div>
+    <figcaption id="eduforge-caption">Two model routes in the learning companion</figcaption>
+  </figure>
+        <div class="finding"><strong>~60%</strong><p>lower p95 latency with answer quality preserved on a domain-specific evaluation set</p></div>
+        <div class="case-sections"><section><h2>The workflow</h2><p>Students could bring lecture notes, generate study material, and practice coding questions. Those interactions placed different demands on response time, reasoning, and feedback.</p></section><section><h2>The design</h2><p>I routed latency-sensitive requests to Gemini Flash and more complex requests to Gemini Pro. That reduced p95 latency by about 60% while preserving answer quality on a domain-specific evaluation set. A session-scoped retrieval cache reused processed PDF context on repeated queries.</p></section><section><h2>Running student code</h2><p>I worked on a Java code execution engine so the app could run submissions and return feedback as part of a practice session.</p></section></div>
+        <ul class="stack" aria-label="Tools and methods"><li>Java</li><li>Spring Boot</li><li>Next.js</li><li>LangChain4j</li><li>Gemini</li><li>RAG</li></ul>
+        <p><a class="text-link" href="https://github.com/AadeshThoppae/AI-Learning-Companion">View source on GitHub</a></p>
+        <a class="next-project" href="../geothread/index.html"><span>Next project</span><strong>GeoThread</strong></a>
+      </article>
+    </main>
+  <footer class="shell footer">
+    <div><p>Get in touch</p><a href="mailto:athoppae@gmail.com">athoppae@gmail.com</a></div>
+    <nav aria-label="Profiles"><a href="https://github.com/Aadeshh">GitHub</a><a href="https://linkedin.com/in/aadesh-thoppae-5b10311b4/">LinkedIn</a></nav>
+  </footer>
+</body>
+</html>
